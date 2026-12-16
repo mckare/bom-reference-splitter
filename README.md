@@ -50,6 +50,14 @@ python BOM_LISTREFERANS_AYIRICI.py
 
 Paste the reference column and click **Metin Kutusundan İşle** (process text), or load a file with **Excel Dosyası Yükle** (load Excel file). Only column A of the first sheet is read. Results can be copied to the clipboard or saved as `.xlsx`. To try it, load [`sample/sample_bom.xlsx`](sample/sample_bom.xlsx).
 
+### Limitations
+
+- Names with a dash are read as ranges. If `J1-2` is the name of a single connector, it is still expanded to `J1, J2`.
+- Trailing letters are dropped. `U1A` becomes `U1`, and `U1A, U1B` is listed twice as `U1, U1`. Ranges that run by letter, such as `U1A-U1D`, are not expanded.
+- Leading zeros are dropped. `R01` becomes `R1`.
+- None of these three cases gives a warning. If your list has names like these, check the result by hand.
+- The Excel version runs only on Windows, because the macro uses Windows components that Excel for Mac does not have.
+
 ### Note
 
 All sample data is made up. Check the results before using them in production.
@@ -107,6 +115,14 @@ python BOM_LISTREFERANS_AYIRICI.py
 ```
 
 Referans sütununu yapıştırıp **Metin Kutusundan İşle** düğmesine basın ya da **Excel Dosyası Yükle** ile dosya seçin. Yalnızca ilk sayfanın A sütunu okunur. Sonuçlar panoya kopyalanabilir veya `.xlsx` olarak kaydedilebilir. Denemek için [`sample/sample_bom.xlsx`](sample/sample_bom.xlsx) dosyasını yükleyin.
+
+### Sınırlar
+
+- Tireli adlar aralık sayılır. `J1-2` tek bir konnektörün adıysa araç onu yine `J1, J2` diye açar.
+- Sondaki harf düşer. `U1A` sonuçta `U1` olur, `U1A, U1B` ise `U1, U1` diye iki kez yazılır. `U1A-U1D` gibi harfle ilerleyen aralıklar açılmaz.
+- Baştaki sıfır düşer. `R01` sonuçta `R1` olur.
+- Bu üç durumda araç uyarı vermez; listenizde böyle adlar varsa sonucu elle kontrol edin.
+- Excel sürümü yalnızca Windows'ta çalışır. Makro, Mac'teki Excel'de bulunmayan Windows bileşenlerini kullanır.
 
 ### Not
 
